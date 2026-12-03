@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import fileService from "../services/fileService.js";
 
 class ProductController {
     async GetAll(req, res) {
@@ -22,8 +23,20 @@ class ProductController {
 
     async Create(req, res) {
         try {
+            let fileName = null;
+
+            if (req.files && req.files.image) {
+                fileName = await fileService.saveFile(req.files.image);
+                if (!fileName) {
+                    return res.send("Ошибка при добавлении файла: ", fileName)
+                }
+            }
+
             const { brand, model, title, description, price, quantity, storage, color, screen, camera, battery, os, cpu, ram } = req.body;
-            const product = await Product.create({ brand, model, title, description, price, quantity, storage, color, specs: { screen, camera, battery, os, cpu, ram } });
+            const product = await Product.create({
+                brand, model, title, description, price, quantity, storage, color,
+                specs: { screen, camera, battery, os, cpu, ram }, image: fileName, author: { id: req.user._id, firstName: req.user.firstName, lastName: req.user.lastName }
+            });
 
             res.status(200).json(product);
         } catch (err) {

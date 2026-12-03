@@ -48,7 +48,17 @@ const productSchema = new mongoose.Schema({
         cpu: { type: String },
         ram: { type: String }
     },
-    images: [{ type: String }]
+    // images: [{ type: String }],
+    image: { 
+        type: String 
+    },
+
+    author: {
+        // type: mongoose.Schema.Types.ObjectId,
+        type: Object,
+        ref: "User",
+        required: true
+    }
 });
 
 export default mongoose.model("Product", productSchema);
