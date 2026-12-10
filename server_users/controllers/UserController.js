@@ -33,6 +33,9 @@ class UserController {
 
       if (req.files && req.files.avatar) {
         fileName = await fileService.saveFile(req.files.avatar);
+        if (!fileName) {
+          return res.send("Ошибка при добавлении файла: ", fileName)
+        }
       }
 
       const { name, lastName, age, email, password } = req.body;

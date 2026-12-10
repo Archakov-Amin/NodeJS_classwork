@@ -48,9 +48,9 @@ const productSchema = new mongoose.Schema({
         cpu: { type: String },
         ram: { type: String }
     },
-    // images: [{ type: String }],
-    image: { 
-        type: String 
+    images: {
+        type: [String],
+        default: []
     },
 
     author: {
