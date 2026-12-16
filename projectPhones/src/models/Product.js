@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import Category from "./Category.js";
 
 const productSchema = new mongoose.Schema({
     brand: {
@@ -47,6 +48,11 @@ const productSchema = new mongoose.Schema({
         os: { type: String },
         cpu: { type: String },
         ram: { type: String }
+    },
+    category: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Category",
+        required: true
     },
     images: {
         type: [String],

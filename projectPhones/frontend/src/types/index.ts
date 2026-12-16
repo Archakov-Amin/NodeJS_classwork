@@ -7,6 +7,36 @@ export interface User {
   role: "user" | "admin";
 }
 
+export interface ReviewReply {
+  id: string;
+  reviewId: string;
+  parentId?: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+  text: string;
+  createdAt: string;
+  updatedAt?: string;
+  replies?: ReviewReply[];
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+  rating: number;
+  text: string;
+  createdAt: string;
+  updatedAt?: string;
+  replies?: ReviewReply[];
+}
+
 export interface Product {
   _id: string;
   brand: string;

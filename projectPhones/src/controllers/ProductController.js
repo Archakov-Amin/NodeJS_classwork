@@ -39,10 +39,10 @@ class ProductController {
                 }
             }
 
-            const { brand, model, title, description, price, quantity, storage, color, screen, camera, battery, os, cpu, ram } = req.body;
+            const { brand, model, title, description, price, quantity, storage, color, screen, camera, battery, os, cpu, ram, category } = req.body;
             const product = await Product.create({
                 brand, model, title, description, price, quantity, storage, color,
-                specs: { screen, camera, battery, os, cpu, ram }, images: filesPath, author: { id: req.user._id, firstName: req.user.firstName, lastName: req.user.lastName }
+                specs: { screen, camera, battery, os, cpu, ram }, category, images: filesPath, author: { id: req.user._id, firstName: req.user.firstName, lastName: req.user.lastName }
             });
 
             res.status(200).json(product);
