@@ -4,7 +4,6 @@ const SALT_ROUNDS = 10;
 
 class PasswordService {
     async hashPassword(password) {
-        console.log(bcrypt.hash(password, SALT_ROUNDS));
         return bcrypt.hash(password, SALT_ROUNDS);
     }
 

@@ -9,6 +9,7 @@ import { fileURLToPath } from "url";
 import userRoutes from "./src/routes/userRoutes.js";
 import productRoutes from "./src/routes/productRoutes.js";
 import categoryRoutes from "./src/routes/categoryRoutes.js";
+import reviewRoutes from "./src/routes/reviewRoutes.js";
 import connectDB from "./src/config/db.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -50,6 +51,7 @@ connectDB()
 app.use("/api/user", userRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/category", categoryRoutes);
+app.use("/api/review", reviewRoutes);
 
 server.listen(PORT, () => {
     console.log("Сервер успешно запущен на порту: " + PORT);
